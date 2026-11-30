@@ -2,94 +2,188 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Sanfter Tag</title>
-<meta name="theme-color" content="#f5f0e6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1a1f21" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121617" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sanfter Tag">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <style>
 :root{
-  --bg:#f5f0e6; --card:#fdfaf4; --text:#2b3330; --muted:#7a847f; --accent:#6b9e94;
-  --accent-soft:#dbe8e4; --line:#e6dfd1; --warn:#c98b6b;
+  --bg:#f3f0e8; --card:#fffdf9; --text:#26302d; --muted:#84908a; --accent:#5f9488;
+  --accent-soft:#e1ece8; --line:#ebe6da; --bar:rgba(255,253,249,.82);
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#1a1f21; --card:#252c2e; --text:#e6ebe8; --muted:#97a39d; --accent:#7fb3a8;
-         --accent-soft:#2c3d3a; --line:#323b3d; --warn:#d9a283; }
+  :root{ --bg:#121617; --card:#1c2325; --text:#e8eeeb; --muted:#8f9c96; --accent:#7bb5a9;
+         --accent-soft:#25363a; --line:#2a3336; --bar:rgba(28,35,37,.82); }
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--text);
-  font:17px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
-body{min-height:100vh;padding-top:env(safe-area-inset-top)}
-main{max-width:560px;margin:0 auto;padding:20px 16px calc(96px + env(safe-area-inset-bottom))}
-h1{font-size:1.5rem;margin:0 0 2px;font-weight:650}
-h2{font-size:1.1rem;margin:26px 0 10px;font-weight:650}
-.muted{color:var(--muted)} .small{font-size:.85rem}
-.card{background:var(--card);border-radius:18px;padding:14px 16px;margin:12px 0;border:1px solid var(--line)}
-.row{display:flex;align-items:center;gap:12px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);overscroll-behavior:none;
+  font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:var(--accent);text-decoration:none}
+#scroll{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+main{max-width:560px;margin:0 auto;
+  padding:calc(env(safe-area-inset-top) + 18px) 18px calc(130px + env(safe-area-inset-bottom))}
+.ic{width:24px;height:24px;display:block}
+
+/* Kopf */
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.eyebrow{font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+h1{margin:2px 0 0;font-size:2rem;line-height:1.15;font-weight:700;letter-spacing:-.02em}
+.round{width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--line);
+  display:grid;place-items:center;color:var(--muted);flex:none}
+.round:active{transform:scale(.94)}
+.sub{color:var(--muted);margin:4px 0 0}
+
+/* Hero mit Ring */
+.hero{display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--line);
+  border-radius:24px;padding:18px 20px;margin-bottom:20px}
+.ringwrap{position:relative;width:84px;height:84px;flex:none}
+.ring{width:100%;height:100%}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.rt{stroke:var(--accent-soft)}
+.rf{stroke:var(--accent);transition:stroke-dashoffset .7s ease}
+.rn{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:700;font-size:1.35rem;line-height:1}
+.rn small{font-size:.8rem;color:var(--muted);font-weight:500;margin-top:3px}
+.hero-t{flex:1;min-width:0;font-size:1.02rem}
+.hero-t .hint{display:block;margin-top:6px;font-size:.88rem;color:var(--muted)}
+.note{background:var(--accent-soft);border-radius:14px;padding:10px 14px;margin:0 0 16px;font-size:.92rem}
+
+/* Gruppen / Listen (iOS-Stil) */
+.group{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:0 0 20px}
+.glabel{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600;margin:22px 8px 8px}
+.item{display:flex;align-items:center;gap:14px;padding:14px 16px;position:relative;cursor:pointer;transition:background .15s}
+.item+.item::before{content:"";position:absolute;top:0;left:58px;right:0;height:1px;background:var(--line)}
+.item:active{background:var(--accent-soft)}
+.item.skipped .t,.item.later .t{color:var(--muted)}
 .grow{flex:1;min-width:0}
-.task{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);
-  border-radius:16px;padding:12px 14px;margin:10px 0;transition:opacity .3s}
-.task.skipped{opacity:.55} .task.later{opacity:.8}
-.chk{width:34px;height:34px;border-radius:50%;border:2px solid var(--muted);background:transparent;
-  color:#fff;font-size:18px;display:grid;place-items:center;flex:none;padding:0}
+.t{font-size:1.02rem;overflow-wrap:anywhere}
+.t.done{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--muted)}
+.s{font-size:.82rem;color:var(--muted);margin-top:1px}
+.chk{width:30px;height:30px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;flex:none;
+  color:#fff;transition:background .2s,border-color .2s}
+.chk .ic{width:18px;height:18px;stroke-width:3}
 .chk.done{background:var(--accent);border-color:var(--accent)}
-.chk.later,.chk.skipped{border-style:dashed}
-.title.done{text-decoration:line-through;color:var(--muted)}
-.chip{display:inline-block;font-size:.75rem;color:var(--muted);background:var(--accent-soft);
-  border-radius:20px;padding:1px 9px;margin-left:6px}
-.dots{display:flex;justify-content:space-between;gap:4px}
-button{font:inherit;color:inherit}
-.btn{border:0;border-radius:14px;padding:12px 16px;background:var(--accent);color:#fff;font-weight:600;width:100%}
+.chk.later,.chk.skipped{border-style:dashed;opacity:.8}
+.chev{color:var(--muted);width:18px;height:18px;flex:none}
+.handle{width:36px;height:44px;margin:-8px -8px -8px 0;display:grid;place-items:center;color:var(--muted);flex:none;
+  touch-action:none;cursor:grab}
+.handle .ic{width:20px;height:20px}
+.item.dragging{background:var(--accent-soft);box-shadow:0 6px 18px rgba(0,0,0,.18);z-index:3;border-radius:14px}
+.item.dragging::before,.item.dragging+.item::before{display:none}
+.empty{color:var(--muted);text-align:center;padding:30px 10px}
+.link{display:block;margin:6px auto 0;color:var(--muted);font-size:.95rem;padding:12px}
+.fab{position:fixed;right:max(20px,calc(50% - 260px));bottom:calc(86px + env(safe-area-inset-bottom));width:58px;height:58px;
+  border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;
+  box-shadow:0 8px 22px rgba(60,100,90,.35);z-index:5}
+.fab:active{transform:scale(.94)}
+.fab .ic{width:28px;height:28px;stroke-width:2.4}
+
+/* Tab-Leiste */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:center;
+  background:var(--bar);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);
+  border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:160px;display:flex;flex-direction:column;align-items:center;gap:3px;
+  color:var(--muted);font-size:.7rem;font-weight:600;padding:2px 0}
+nav button .ic{width:25px;height:25px}
+nav button.on{color:var(--accent)}
+
+/* Bottom Sheet */
+#sheetwrap{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,0);pointer-events:none;
+  display:flex;align-items:flex-end;justify-content:center;transition:background .25s}
+#sheetwrap.open{background:rgba(0,0,0,.38);pointer-events:auto}
+#sheet{background:var(--bg);width:100%;max-width:560px;border-radius:26px 26px 0 0;
+  padding:10px 18px calc(22px + env(safe-area-inset-bottom));max-height:90dvh;overflow-y:auto;
+  transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.9,.3,1)}
+#sheetwrap.open #sheet{transform:translateY(0)}
+.grab{width:38px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.sh-title{font-size:1.3rem;font-weight:700;letter-spacing:-.01em;margin:0 0 4px}
+.sh-sub{color:var(--muted);margin:0 0 16px}
+.btn{display:block;width:100%;border-radius:16px;padding:15px 16px;background:var(--accent);color:#fff;font-weight:600;text-align:center}
 .btn.soft{background:var(--accent-soft);color:var(--text)}
-.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
-.icon-btn{background:none;border:0;font-size:22px;padding:6px 8px;color:var(--muted)}
-.bar{height:8px;border-radius:8px;background:var(--accent-soft);overflow:hidden;margin-top:10px}
-.bar>i{display:block;height:100%;background:var(--accent);transition:width .6s ease}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:4px;
-  background:var(--card);border-top:1px solid var(--line);padding:6px 10px calc(8px + env(safe-area-inset-bottom))}
-nav button{flex:1;max-width:180px;background:none;border:0;padding:6px;border-radius:12px;color:var(--muted);font-size:.78rem}
-nav button b{display:block;font-size:20px;font-weight:400}
-nav button.on{color:var(--accent);background:var(--accent-soft)}
-input[type=text],input[type=time],select,textarea{font:inherit;width:100%;padding:11px 12px;border-radius:12px;
-  border:1px solid var(--line);background:var(--bg);color:var(--text)}
-label{display:block;margin:10px 0 4px;font-size:.88rem;color:var(--muted)}
-.switch{width:46px;height:28px;accent-color:var(--accent);flex:none}
-.hint{background:var(--accent-soft);border-radius:14px;padding:11px 14px;margin:12px 0;font-size:.95rem}
-#sheetwrap{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:flex-end;justify-content:center;z-index:10}
-#sheetwrap.open{display:flex}
-#sheet{background:var(--bg);width:100%;max-width:560px;border-radius:22px 22px 0 0;
-  padding:20px 18px calc(22px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
-.moods{display:flex;justify-content:space-between;margin:14px 0}
-.moods button{font-size:38px;background:none;border:0;padding:6px}
-.wk{display:grid;grid-template-columns:1fr repeat(7,26px);gap:6px;align-items:center;margin:8px 0}
-.wk .h{font-size:.72rem;color:var(--muted);text-align:center}
-.dot{width:20px;height:20px;border-radius:50%;margin:auto;border:2px solid var(--line)}
+.btn.plain{background:var(--card);border:1px solid var(--line);color:var(--text)}
+.btn.danger{background:transparent;color:#c0605a}
+.btn:active{opacity:.85}
+.gap{height:10px}
+.srow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:15px 16px;background:var(--card);position:relative}
+.srow+.srow::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--line)}
+.srow:active{background:var(--accent-soft)}
+.moods{display:flex;justify-content:space-between;margin:10px 0 16px}
+.moods button{font-size:40px;line-height:1;padding:8px;border-radius:16px}
+.moods button:active{background:var(--accent-soft)}
+
+/* Formulare */
+label.f{display:block;font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600;margin:16px 4px 6px}
+input[type=text],input[type=time],select,textarea{font:inherit;font-size:16px;width:100%;padding:13px 14px;border-radius:14px;
+  border:1px solid var(--line);background:var(--card);color:var(--text);appearance:none;-webkit-appearance:none;outline:none}
+input[type=text]:focus,input[type=time]:focus,select:focus,textarea:focus{border-color:var(--accent)}
+.seg{display:flex;background:var(--accent-soft);border-radius:13px;padding:3px;gap:2px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{flex:1;text-align:center;padding:9px 4px;border-radius:10px;font-size:.88rem;font-weight:600;color:var(--muted);cursor:pointer}
+.seg input:checked+label,.seg button.on{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg button{flex:1;text-align:center;padding:9px 4px;border-radius:10px;font-size:.88rem;font-weight:600;color:var(--muted)}
+.dayrow{display:flex;gap:6px;margin-top:10px;justify-content:space-between}
+.dayrow input{position:absolute;opacity:0;pointer-events:none}
+.dayrow label{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:600;
+  background:var(--card);border:1px solid var(--line);color:var(--muted);cursor:pointer}
+.dayrow input:checked+label{background:var(--accent);border-color:var(--accent);color:#fff}
+.hide{display:none!important}
+
+/* Schalter */
+input.sw{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:16px;background:var(--line);
+  position:relative;flex:none;transition:background .2s;margin:0;cursor:pointer;border:0}
+input.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;
+  box-shadow:0 2px 4px rgba(0,0,0,.25);transition:transform .2s}
+input.sw:checked{background:var(--accent)}
+input.sw:checked::after{transform:translateX(20px)}
+.row{display:flex;align-items:center;gap:12px;padding:14px 16px;position:relative}
+.row+.row::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--line)}
+.row .s{margin-top:2px}
+.foot{font-size:.85rem;color:var(--muted);margin:-10px 8px 18px}
+
+/* Rückblick */
+.wk{display:grid;grid-template-columns:1fr repeat(7,22px);gap:8px;align-items:center;padding:12px 16px}
+.wk+.wk{border-top:1px solid var(--line)}
+.wk .h{font-size:.68rem;color:var(--muted);text-align:center;font-weight:600}
+.wk .n{font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{width:18px;height:18px;border-radius:50%;margin:auto;border:2px solid var(--line)}
 .dot.done{background:var(--accent);border-color:var(--accent)}
 .dot.part{border-color:var(--accent);background:var(--accent-soft)}
 .dot.na{border:0;background:var(--line);width:8px;height:2px;border-radius:2px}
-.month{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.month div{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-size:.75rem;color:var(--muted);
-  background:var(--card);border:1px solid var(--line)}
-.month .fill{color:var(--text)}
-.days label{display:inline-flex;align-items:center;gap:4px;margin:4px 10px 4px 0;color:var(--text)}
-.hide{display:none}
-.big{font-size:2rem;font-weight:650;line-height:1.2}
-a{color:var(--accent)}
+.month{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:14px}
+.month .hd{font-size:.68rem;color:var(--muted);text-align:center;font-weight:600}
+.cell{position:relative;aspect-ratio:1;border-radius:11px;background:var(--bg);display:grid;place-items:center;
+  font-size:.8rem;overflow:hidden}
+.cell b{position:absolute;inset:0;background:var(--accent)}
+.cell span{position:relative}
+.cell.today{outline:2px solid var(--accent);outline-offset:-2px}
+.pager{display:flex;align-items:center;justify-content:space-between;margin:8px 0 12px}
+.pager .t2{color:var(--muted);font-weight:600}
+.pager button{width:40px;height:40px;border-radius:50%;color:var(--muted);display:grid;place-items:center}
+.pager button .ic{width:20px;height:20px}
+.mrow{display:flex;gap:12px;align-items:center;padding:12px 16px}
+.mrow+.mrow{border-top:1px solid var(--line)}
+.mrow .e{font-size:26px;line-height:1}
+
+/* Onboarding */
+.onb{min-height:calc(100dvh - 140px);display:flex;flex-direction:column;justify-content:center}
+.logo{width:76px;height:76px;border-radius:24px;background:var(--accent);display:grid;place-items:center;margin-bottom:26px}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--accent-soft);display:block}
+.big{font-size:2.2rem;font-weight:700;line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
 </style>
 </head>
 <body>
-<main id="main"></main>
-<nav id="nav" class="hide">
-  <button data-act="tab" data-v="today"><b>☀︎</b>Heute</button>
-  <button data-act="tab" data-v="review"><b>◔</b>Rückblick</button>
-  <button data-act="tab" data-v="settings"><b>⚙︎</b>Einstellungen</button>
-</nav>
+<div id="scroll"><main id="main"></main></div>
+<nav id="nav" class="hide"></nav>
 <div id="sheetwrap" data-act="closesheet"><div id="sheet"></div></div>
 
 <script>
@@ -103,6 +197,17 @@ const pad = n => String(n).padStart(2, '0');
 const dkey = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = s => document.querySelector(s);
+const svg = (p, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const I = {
+  sun:   '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>',
+  chart: '<path d="M5 20V11M12 20V4M19 20v-6"/>',
+  tune:  '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+  smile: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.2c.8 1.1 2 1.8 3.5 1.8s2.7-.7 3.5-1.8M9 9.6h.01M15 9.6h.01"/>',
+  plus:  '<path d="M12 5v14M5 12h14"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  right: '<path d="M9 6l6 6-6 6"/>',
+  left:  '<path d="M15 6l-6 6 6 6"/>'
+};
 
 function defaults() {
   const cats = [
@@ -130,7 +235,7 @@ try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}'
 catch (e) { S = defaults(); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
-let view = 'today', weekOff = 0, monthOff = 0;
+let view = 'today', rv = 'week', weekOff = 0, monthOff = 0;
 
 // ---------- Logik ----------
 function applies(t, date) {
@@ -151,7 +256,13 @@ function setStatus(id, st) {
   if (st === 'open') delete S.logs[k][id]; else S.logs[k][id] = st;
   save(); render();
 }
-function todayTasks() { const d = new Date(); return sorted(S.tasks.filter(t => visible(t, d))); }
+// Reihenfolge = Reihenfolge in S.tasks (in den Einstellungen verschiebbar)
+function todayTasks() { const d = new Date(); return S.tasks.filter(t => visible(t, d)); }
+function applyOrder(ids) {
+  const slots = []; S.tasks.forEach((t, i) => { if (ids.includes(t.id)) slots.push(i); });
+  const map = Object.fromEntries(S.tasks.map(t => [t.id, t]));
+  slots.forEach((slot, k) => { S.tasks[slot] = map[ids[k]]; });
+}
 function progress() {
   const d = new Date(), list = todayTasks();
   return { done: list.filter(t => statusOf(t, d) === 'done').length, total: list.length };
@@ -166,19 +277,28 @@ function greeting() {
   const h = new Date().getHours();
   return h >= 5 && h < 11 ? 'Guten Morgen.' : h >= 11 && h < 18 ? 'Hallo.' : 'Guten Abend.';
 }
-const catName = id => (S.cats.find(c => c.id === id) || {}).name || '';
+const recLabel = t => t.rec === 'daily' ? 'täglich' : t.rec === 'weekdays' ? 'werktags' : t.rec === 'once' ? 'einmalig'
+  : (t.days || []).slice().sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map(x => DAYS[x]).join(', ');
+const STLABEL = { later: 'Später', skipped: 'Übersprungen' };
+
+// ---------- Teile ----------
+function ring(done, total) {
+  const C = 2 * Math.PI * 40, f = total ? done / total : 0;
+  return `<svg class="ring" viewBox="0 0 100 100"><circle class="rt" cx="50" cy="50" r="40"/>
+    <circle class="rf" cx="50" cy="50" r="40" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C * (1 - f)).toFixed(2)}" transform="rotate(-90 50 50)"/></svg>`;
+}
 
 // ---------- Views ----------
 function onboardingHTML() {
-  return `<div style="padding-top:12vh">
-    <div class="big">Schön, dass du da bist.</div>
-    <p class="muted">Diese App hilft dir, den Tag in kleine Schritte zu teilen. Ohne Druck und ohne Wettbewerb.
+  return `<div class="onb">
+    <div class="logo"><i></i></div>
+    <h1 class="big">Schön, dass du da bist.</h1>
+    <p class="sub" style="margin-bottom:28px">Diese App hilft dir, den Tag in kleine Schritte zu teilen. Ohne Druck und ohne Wettbewerb.
     Alle Daten bleiben auf deinem Gerät.</p>
-    <p>Wie möchtest du starten?</p>
-    <button class="btn" data-act="onboard" data-v="1">Sanft: nur ein paar Grundlagen</button>
-    <div style="height:10px"></div>
+    <p style="margin:0 0 12px;font-weight:600">Wie möchtest du starten?</p>
+    <button class="btn" data-act="onboard" data-v="1">Sanft: nur die Grundlagen</button><div class="gap"></div>
     <button class="btn soft" data-act="onboard" data-v="0">Mit allen Vorschlägen</button>
-    <p class="muted small">Du kannst das jederzeit in den Einstellungen ändern.</p></div>`;
+    <p class="sub" style="font-size:.88rem;text-align:center;margin-top:16px">Du kannst das jederzeit in den Einstellungen ändern.</p></div>`;
 }
 
 function todayHTML() {
@@ -186,29 +306,23 @@ function todayHTML() {
   const nowMin = d.getHours() * 60 + d.getMinutes();
   const due = S.hints && list.find(t => t.time && toMin(t.time) <= nowMin && statusOf(t, d) === 'open');
   const dateStr = d.toLocaleDateString('de-AT', { weekday: 'long', day: 'numeric', month: 'long' });
-  return `
-  <div class="row"><div class="grow"><h1>${greeting()}</h1><div class="muted">${esc(dateStr)}</div></div>
-    <button class="icon-btn" data-act="mood" aria-label="Stimmung">☺</button></div>
-  ${S.gentle ? `<div class="hint">Sanftmodus ist an: Es werden nur die wichtigsten Dinge gezeigt.
-    <a href="#" data-act="gentleoff">Alles anzeigen</a></div>` : ''}
-  <div class="card"><div>${esc(summary(p.done, p.total))}</div>
-    <div class="bar"><i style="width:${p.total ? Math.round(p.done / p.total * 100) : 0}%"></i></div></div>
-  ${due ? `<div class="hint">Magst du an «${esc(due.title)}» denken? Kein Druck.</div>` : ''}
-  ${list.map(t => {
+  const rows = list.map(t => {
     const st = statusOf(t, d);
-    const sym = st === 'done' ? '✓' : st === 'later' ? '⏱' : st === 'skipped' ? '–' : '';
-    return `<div class="task ${st}">
-      <button class="chk ${st}" data-act="toggle" data-id="${t.id}" aria-label="Erledigt umschalten">${sym}</button>
-      <div class="grow"><div class="title ${st === 'done' ? 'done' : ''}">${esc(t.title)}</div>
-        <div class="small muted">${t.time ? esc(t.time) : ''}${catName(t.cat) ? `<span class="chip">${esc(catName(t.cat))}</span>` : ''}</div></div>
-      <button class="icon-btn" data-act="menu" data-id="${t.id}" aria-label="Mehr">⋯</button></div>`;
-  }).join('')}
-  ${list.length ? '' : '<p class="muted">Heute ist nichts geplant. Das ist auch in Ordnung.</p>'}
-  <form data-form="addtoday" class="row" style="margin-top:14px">
-    <input type="text" name="title" placeholder="Etwas nur für heute hinzufügen" autocomplete="off">
-    <button class="icon-btn" style="color:var(--accent)" aria-label="Hinzufügen">＋</button></form>
-  <div style="height:18px"></div>
-  <button class="btn ghost" data-act="hard">Heute ist ein schwerer Tag</button>`;
+    const sub = [t.time, STLABEL[st]].filter(Boolean).join(' · ');
+    return `<div class="item ${st}" data-act="menu" data-id="${t.id}">
+      <button class="chk ${st}" data-act="toggle" data-id="${t.id}" aria-label="Erledigt umschalten">${st === 'done' ? svg(I.check) : ''}</button>
+      <div class="grow"><div class="t ${st === 'done' ? 'done' : ''}">${esc(t.title)}</div>${sub ? `<div class="s">${esc(sub)}</div>` : ''}</div></div>`;
+  }).join('');
+  return `
+  <header class="top"><div><div class="eyebrow">${esc(dateStr)}</div><h1>${greeting()}</h1></div>
+    <button class="round" data-act="mood" aria-label="Stimmung">${svg(I.smile)}</button></header>
+  ${S.gentle ? `<div class="note">Sanftmodus: nur das Wichtigste. <a href="#" data-act="gentleoff">Alles zeigen</a></div>` : ''}
+  <section class="hero"><div class="ringwrap">${ring(p.done, p.total)}<div class="rn"><div>${p.done}<small style="display:block">von ${p.total}</small></div></div></div>
+    <div class="hero-t">${esc(summary(p.done, p.total))}
+    ${due ? `<span class="hint">Vielleicht magst du an «${esc(due.title)}» denken. Kein Druck.</span>` : ''}</div></section>
+  ${list.length ? `<div class="group">${rows}</div>` : '<p class="empty">Heute ist nichts geplant.<br>Das ist auch in Ordnung.</p>'}
+  <button class="link" data-act="hard">Heute ist ein schwerer Tag</button>
+  <button class="fab" data-act="newtask" aria-label="Neue Aufgabe">${svg(I.plus)}</button>`;
 }
 
 function weekStart(off) {
@@ -217,112 +331,150 @@ function weekStart(off) {
 }
 function dayRatio(date) {
   const log = S.logs[dkey(date)] || {};
-  const n = Object.values(log).length;
-  if (!n) return 0;
-  const done = Object.values(log).filter(v => v === 'done').length;
-  const total = S.tasks.filter(t => applies(t, date)).length || n;
+  const vals = Object.values(log);
+  if (!vals.length) return 0;
+  const done = vals.filter(v => v === 'done').length;
+  const total = S.tasks.filter(t => applies(t, date)).length || vals.length;
   return Math.min(1, done / total);
 }
 function reviewHTML() {
-  const ws = weekStart(weekOff);
-  const days = [...Array(7)].map((_, i) => { const d = new Date(ws); d.setDate(ws.getDate() + i); return d; });
-  const label = `${days[0].toLocaleDateString('de-AT', { day: 'numeric', month: 'short' })} – ${days[6].toLocaleDateString('de-AT', { day: 'numeric', month: 'short' })}`;
-  const rec = sorted(S.tasks.filter(t => t.on && t.rec !== 'once'));
-  const wk = rec.map(t => `<div class="wk"><div class="small">${esc(t.title)}</div>${days.map(d => {
-    if (!applies(t, d)) return '<div class="dot na"></div>';
-    const s = statusOf(t, d);
-    return `<div class="dot ${s === 'done' ? 'done' : (s === 'later' || s === 'skipped') ? 'part' : ''}"></div>`;
-  }).join('')}</div>`).join('');
-
-  const m = new Date(); m.setDate(1); m.setMonth(m.getMonth() + monthOff);
-  const first = (m.getDay() + 6) % 7, count = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
-  let cells = '<div></div>'.repeat(first).replace(/<div><\/div>/g, '<span></span>');
-  for (let i = 1; i <= count; i++) {
-    const d = new Date(m.getFullYear(), m.getMonth(), i, 12);
-    const r = dayRatio(d);
-    cells += `<div class="${r ? 'fill' : ''}" style="${r ? `background:color-mix(in srgb, var(--accent) ${Math.round(15 + r * 60)}%, var(--card))` : ''}">${i}</div>`;
+  const seg = `<div class="seg" style="margin:6px 0 16px">
+    <button class="${rv === 'week' ? 'on' : ''}" data-act="rv" data-v="week">Woche</button>
+    <button class="${rv === 'month' ? 'on' : ''}" data-act="rv" data-v="month">Monat</button></div>`;
+  let body = '';
+  if (rv === 'week') {
+    const ws = weekStart(weekOff);
+    const days = [...Array(7)].map((_, i) => { const d = new Date(ws); d.setDate(ws.getDate() + i); return d; });
+    const fmt = d => d.toLocaleDateString('de-AT', { day: 'numeric', month: 'short' });
+    const rec = S.tasks.filter(t => t.on && t.rec !== 'once');
+    const rows = rec.map(t => `<div class="wk"><div class="n">${esc(t.title)}</div>${days.map(d => {
+      if (!applies(t, d)) return '<div class="dot na"></div>';
+      const s = statusOf(t, d);
+      return `<div class="dot ${s === 'done' ? 'done' : (s === 'later' || s === 'skipped') ? 'part' : ''}"></div>`;
+    }).join('')}</div>`).join('');
+    body = `<div class="pager"><button data-act="weekprev" aria-label="Zurück">${svg(I.left)}</button>
+      <div class="t2">${fmt(days[0])} – ${fmt(days[6])}</div>
+      <button data-act="weeknext" aria-label="Weiter">${svg(I.right)}</button></div>
+      <div class="group"><div class="wk"><div></div>${['Mo','Di','Mi','Do','Fr','Sa','So'].map(x => `<div class="h">${x}</div>`).join('')}</div>
+      ${rows || '<p class="empty">Noch keine wiederkehrenden Aufgaben.</p>'}</div>
+      <div class="foot">Gefüllt = erledigt · Ring = später oder übersprungen</div>`;
+  } else {
+    const m = new Date(); m.setDate(1); m.setMonth(m.getMonth() + monthOff);
+    const first = (m.getDay() + 6) % 7, count = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+    let cells = ['Mo','Di','Mi','Do','Fr','Sa','So'].map(x => `<div class="hd">${x}</div>`).join('') + '<i></i>'.repeat(first);
+    const tk = dkey();
+    for (let i = 1; i <= count; i++) {
+      const d = new Date(m.getFullYear(), m.getMonth(), i, 12), r = dayRatio(d);
+      cells += `<div class="cell ${dkey(d) === tk ? 'today' : ''}">${r ? `<b style="opacity:${(0.18 + r * 0.6).toFixed(2)}"></b>` : ''}<span>${i}</span></div>`;
+    }
+    body = `<div class="pager"><button data-act="monthprev" aria-label="Zurück">${svg(I.left)}</button>
+      <div class="t2">${m.toLocaleDateString('de-AT', { month: 'long', year: 'numeric' })}</div>
+      <button data-act="monthnext" aria-label="Weiter">${svg(I.right)}</button></div>
+      <div class="group"><div class="month">${cells}</div></div>
+      <div class="foot">Je dunkler ein Tag, desto mehr war erledigt. Leere Tage sind genauso okay.</div>`;
   }
-  const monthLabel = m.toLocaleDateString('de-AT', { month: 'long', year: 'numeric' });
-
   const moodRows = [...Array(7)].map((_, i) => {
     const d = new Date(); d.setDate(d.getDate() - i);
     const k = dkey(d), ms = S.moods.filter(x => x.date === k);
     if (!ms.length) return '';
-    return `<div class="row small" style="margin:6px 0"><div style="width:90px" class="muted">${d.toLocaleDateString('de-AT', { weekday: 'short', day: 'numeric', month: 'numeric' })}</div>
-      <div class="grow">${ms.map(x => `<span title="${esc(x.note)}" style="font-size:22px">${MOODS[x.level - 1]}</span>`).join(' ')}
-      ${ms.filter(x => x.note).map(x => `<span class="muted"> ${esc(x.note)}</span>`).join('')}</div></div>`;
+    return `<div class="mrow"><div class="s" style="width:86px;margin:0">${d.toLocaleDateString('de-AT', { weekday: 'short', day: 'numeric', month: 'numeric' })}</div>
+      <div class="grow"><span class="e">${ms.map(x => MOODS[x.level - 1]).join(' ')}</span>
+      ${ms.filter(x => x.note).map(x => `<div class="s">${esc(x.note)}</div>`).join('')}</div></div>`;
   }).join('');
-
-  return `<h1>Rückblick</h1><div class="muted">Ohne Bewertung. Jeder Tag zählt, wie er ist.</div>
-  <h2>Woche</h2>
-  <div class="row"><button class="icon-btn" data-act="weekprev">‹</button><div class="grow muted" style="text-align:center">${label}</div>
-    <button class="icon-btn" data-act="weeknext">›</button></div>
-  <div class="card"><div class="wk"><div></div>${['Mo','Di','Mi','Do','Fr','Sa','So'].map(x => `<div class="h">${x}</div>`).join('')}</div>${wk || '<span class="muted">Noch keine wiederkehrenden Aufgaben.</span>'}</div>
-  <h2>Monat</h2>
-  <div class="row"><button class="icon-btn" data-act="monthprev">‹</button><div class="grow muted" style="text-align:center">${monthLabel}</div>
-    <button class="icon-btn" data-act="monthnext">›</button></div>
-  <div class="month" style="margin-top:8px">${cells}</div>
-  <h2>Stimmung (letzte 7 Tage)</h2>
-  <div class="card">${moodRows || '<span class="muted">Noch keine Einträge. Du kannst sie oben rechts in „Heute“ machen.</span>'}</div>`;
+  return `<header class="top"><div><div class="eyebrow">Ohne Bewertung</div><h1>Rückblick</h1></div></header>
+    ${seg}${body}
+    <div class="glabel">Stimmung · letzte 7 Tage</div>
+    <div class="group">${moodRows || '<p class="empty" style="padding:20px">Noch keine Einträge.<br>Du kannst sie oben rechts in „Heute“ machen.</p>'}</div>`;
 }
 
 function settingsHTML() {
-  return `<h1>Einstellungen</h1>
-  <div class="card"><div class="row"><div class="grow"><b>Sanftmodus</b><div class="small muted">Zeigt nur die wichtigsten Aufgaben.</div></div>
-    <input class="switch" type="checkbox" data-act="gentletoggle" ${S.gentle ? 'checked' : ''}></div>
-  <div class="row" style="margin-top:14px"><div class="grow"><b>Sanfte Hinweise</b><div class="small muted">Zeigt beim Öffnen einen Hinweis auf eine offene Aufgabe, deren Zeit schon da ist.</div></div>
-    <input class="switch" type="checkbox" data-act="hintstoggle" ${S.hints ? 'checked' : ''}></div></div>
+  const rec = S.tasks.filter(t => t.rec !== 'once');
+  return `<header class="top"><div><div class="eyebrow">Anpassen</div><h1>Einstellungen</h1></div></header>
+  <div class="glabel">Modus</div>
+  <div class="group">
+    <div class="row"><div class="grow"><div class="t">Sanftmodus</div><div class="s">Zeigt nur die wichtigsten Aufgaben.</div></div>
+      <input class="sw" type="checkbox" data-act="gentletoggle" ${S.gentle ? 'checked' : ''}></div>
+    <div class="row"><div class="grow"><div class="t">Sanfte Hinweise</div><div class="s">Ein ruhiger Hinweis, wenn eine Aufgabe dran ist.</div></div>
+      <input class="sw" type="checkbox" data-act="hintstoggle" ${S.hints ? 'checked' : ''}></div>
+  </div>
 
-  <h2>Aufgaben</h2>
-  ${sorted(S.tasks).map(t => `<div class="card row">
-    <div class="grow"><div>${esc(t.title)}</div>
-      <div class="small muted">${t.time || 'ohne Uhrzeit'} · ${t.rec === 'daily' ? 'täglich' : t.rec === 'weekdays' ? 'werktags' : t.rec === 'once' ? 'einmalig' : (t.days || []).map(x => DAYS[x]).join(', ')}${t.core ? ' · Sanftmodus' : ''}</div></div>
-    <input class="switch" type="checkbox" data-act="tasktoggle" data-id="${t.id}" ${t.on ? 'checked' : ''}>
-    <button class="icon-btn" data-act="taskdel" data-id="${t.id}" aria-label="Löschen">🗑</button></div>`).join('')}
+  <div class="glabel">Wiederkehrende Aufgaben</div>
+  <div class="group">
+    <div id="tasklist">${rec.map(t => `<div class="item" data-act="edit" data-id="${t.id}" style="gap:12px">
+      <div class="grow"><div class="t">${esc(t.title)}</div><div class="s">${[t.time, recLabel(t), t.core ? 'Sanftmodus' : ''].filter(Boolean).join(' · ')}</div></div>
+      <input class="sw" type="checkbox" data-act="tasktoggle" data-id="${t.id}" ${t.on ? 'checked' : ''}>
+      <div class="handle" aria-label="Verschieben">${svg('<path d="M5 9h14M5 15h14"/>')}</div></div>`).join('')}</div>
+    <button class="srow" data-act="newtask" data-v="daily" style="color:var(--accent);font-weight:600;border-top:1px solid var(--line)">${svg(I.plus)}<span>Neue Aufgabe</span></button>
+    <button class="srow" data-act="sorttime" style="border-top:1px solid var(--line)"><span class="grow">Nach Uhrzeit sortieren</span></button>
+  </div>
+  <div class="foot">Halte den Griff rechts gedrückt und schiebe die Aufgabe nach oben oder unten. Die Reihenfolge gilt auch in „Heute“.</div>
 
-  <h2>Neue Aufgabe</h2>
-  <form class="card" data-form="addtask">
-    <label>Titel</label><input type="text" name="title" required autocomplete="off">
-    <label>Kategorie</label><select name="cat"><option value="">–</option>${S.cats.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>
-    <label>Uhrzeit (optional)</label><input type="time" name="time">
-    <label>Wiederholung</label><select name="rec" id="recsel">
-      <option value="daily">täglich</option><option value="weekdays">werktags (Mo–Fr)</option><option value="custom">bestimmte Wochentage</option></select>
-    <div class="days hide" id="daysrow">${[1,2,3,4,5,6,0].map(i => `<label><input type="checkbox" name="d${i}"> ${DAYS[i]}</label>`).join('')}</div>
-    <label style="color:var(--text)"><input type="checkbox" name="core"> Auch im Sanftmodus zeigen</label>
-    <div style="height:10px"></div><button class="btn">Hinzufügen</button></form>
+  <div class="glabel">Kategorien</div>
+  <div class="group">
+    ${S.cats.map(c => `<div class="row"><div class="grow t">${esc(c.name)}</div></div>`).join('')}
+    <button class="srow" data-act="newcat" style="color:var(--accent);font-weight:600">${svg(I.plus)}<span>Neue Kategorie</span></button>
+  </div>
 
-  <h2>Kategorien</h2>
-  <form class="card row" data-form="addcat"><input type="text" name="name" placeholder="Neue Kategorie" autocomplete="off">
-    <button class="icon-btn" style="color:var(--accent)">＋</button></form>
-  <div class="small muted">${S.cats.map(c => esc(c.name)).join(' · ')}</div>
-
-  <h2>Daten</h2>
-  <div class="card small muted">Alle Daten liegen nur in diesem Browser auf deinem Gerät. Es gibt keinen Server und keine Cloud.
-    Wenn du die Web-App vom Home-Bildschirm löschst oder die Safari-Daten löschst, sind die Daten weg. Exportiere sie gelegentlich.</div>
-  <button class="btn soft" data-act="export">Daten exportieren (JSON)</button>
-  <div style="height:10px"></div>
-  <button class="btn ghost" data-act="wipe">Alle Daten löschen</button>`;
+  <div class="glabel">Daten</div>
+  <div class="group">
+    <button class="srow" data-act="export"><span class="grow">Daten exportieren (JSON)</span></button>
+    <button class="srow" data-act="wipe" style="color:#c0605a"><span class="grow">Alle Daten löschen</span></button>
+  </div>
+  <div class="foot">Alles liegt nur auf diesem Gerät, es gibt keinen Server. Wenn du die App vom Home-Bildschirm entfernst oder Safari-Daten löschst, sind die Daten weg. Exportiere sie gelegentlich.</div>`;
 }
 
 // ---------- Render ----------
+const NAV = [['today', 'Heute', I.sun], ['review', 'Rückblick', I.chart], ['settings', 'Einstellungen', I.tune]];
 function render() {
   const main = $('#main'), nav = $('#nav');
   if (!S.onboarded) { nav.classList.add('hide'); main.innerHTML = onboardingHTML(); return; }
   nav.classList.remove('hide');
+  nav.innerHTML = NAV.map(([v, l, ic]) => `<button class="${v === view ? 'on' : ''}" data-act="tab" data-v="${v}">${svg(ic)}<span>${l}</span></button>`).join('');
   main.innerHTML = view === 'today' ? todayHTML() : view === 'review' ? reviewHTML() : settingsHTML();
-  nav.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
 }
 
-function openSheet(html) { $('#sheet').innerHTML = html; $('#sheetwrap').classList.add('open'); }
+function openSheet(html) {
+  $('#sheet').innerHTML = '<div class="grab"></div>' + html;
+  $('#sheet').scrollTop = 0;
+  requestAnimationFrame(() => $('#sheetwrap').classList.add('open'));
+}
 function closeSheet() { $('#sheetwrap').classList.remove('open'); }
+
+// ---------- Formulare ----------
+function taskForm(t, preRec) {
+  const isNew = !t;
+  t = t || { title: '', cat: '', time: '', rec: preRec || 'once', days: [], core: false };
+  const rec = t.rec;
+  const recs = [['once', 'Nur heute'], ['daily', 'Täglich'], ['weekdays', 'Werktags'], ['custom', 'Tage']];
+  openSheet(`<form data-form="task">
+    <h2 class="sh-title">${isNew ? 'Neue Aufgabe' : 'Aufgabe bearbeiten'}</h2>
+    <input type="hidden" name="id" value="${isNew ? '' : t.id}">
+    <input type="hidden" name="date" value="${t.date || ''}">
+    <label class="f">Titel</label>
+    <input type="text" name="title" value="${esc(t.title)}" required autocomplete="off" placeholder="z. B. Spazieren gehen">
+    <label class="f">Uhrzeit (optional)</label>
+    <input type="time" name="time" value="${esc(t.time || '')}">
+    <label class="f">Wiederholung</label>
+    <div class="seg">${recs.map(([v, l]) => `<input type="radio" name="rec" id="r_${v}" value="${v}" ${rec === v ? 'checked' : ''}><label for="r_${v}">${l}</label>`).join('')}</div>
+    <div class="dayrow ${rec === 'custom' ? '' : 'hide'}" id="daysrow">${[1,2,3,4,5,6,0].map(i =>
+      `<span><input type="checkbox" name="d${i}" id="d${i}" ${(t.days || []).includes(i) ? 'checked' : ''}><label for="d${i}">${DAYS[i]}</label></span>`).join('')}</div>
+    <label class="f">Kategorie</label>
+    <select name="cat"><option value="">Keine</option>${S.cats.map(c => `<option value="${c.id}" ${t.cat === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>
+    <div class="group" style="margin:16px 0"><div class="row"><div class="grow"><div class="t">Im Sanftmodus zeigen</div></div>
+      <input class="sw" type="checkbox" name="core" ${t.core ? 'checked' : ''}></div></div>
+    <button class="btn">${isNew ? 'Hinzufügen' : 'Speichern'}</button>
+    ${isNew ? '' : `<div class="gap"></div><button type="button" class="btn danger" data-act="taskdel" data-id="${t.id}">Aufgabe löschen</button>`}
+  </form>`);
+}
 
 // ---------- Aktionen ----------
 document.addEventListener('click', e => {
+  if (e.target.closest('.handle')) return;   // Griff soll keine Aufgabe öffnen
   const el = e.target.closest('[data-act]'); if (!el) return;
   const a = el.dataset.act, id = el.dataset.id;
   if (a === 'closesheet') { if (e.target.id === 'sheetwrap') closeSheet(); return; }
-  if (a === 'closebtn') { closeSheet(); return; }
   if (a === 'gentletoggle' || a === 'hintstoggle' || a === 'tasktoggle') {
+    e.stopPropagation();
     if (a === 'gentletoggle') S.gentle = el.checked;
     if (a === 'hintstoggle') S.hints = el.checked;
     if (a === 'tasktoggle') { const t = S.tasks.find(x => x.id === id); if (t) t.on = el.checked; }
@@ -330,42 +482,58 @@ document.addEventListener('click', e => {
   }
   e.preventDefault();
   switch (a) {
-    case 'tab': view = el.dataset.v; window.scrollTo(0, 0); render(); break;
+    case 'closebtn': closeSheet(); break;
+    case 'tab': view = el.dataset.v; $('#scroll').scrollTo(0, 0); render(); break;
     case 'onboard': S.gentle = el.dataset.v === '1'; S.onboarded = true; save(); render(); break;
     case 'toggle': { const t = S.tasks.find(x => x.id === id); setStatus(id, statusOf(t, new Date()) === 'done' ? 'open' : 'done'); break; }
     case 'menu': {
-      const t = S.tasks.find(x => x.id === id);
-      openSheet(`<b>${esc(t.title)}</b><div style="height:12px"></div>
-        <button class="btn" data-act="setstatus" data-id="${id}" data-v="done">Erledigt</button><div style="height:8px"></div>
-        <button class="btn soft" data-act="setstatus" data-id="${id}" data-v="later">Später</button><div style="height:8px"></div>
-        <button class="btn soft" data-act="setstatus" data-id="${id}" data-v="skipped">Heute überspringen</button><div style="height:8px"></div>
-        <button class="btn ghost" data-act="setstatus" data-id="${id}" data-v="open">Zurück auf offen</button>`);
+      const t = S.tasks.find(x => x.id === id); if (!t) break;
+      openSheet(`<h2 class="sh-title">${esc(t.title)}</h2><p class="sh-sub">${t.time ? esc(t.time) + ' Uhr' : 'Ohne Uhrzeit'}</p>
+        <div class="group" style="margin-bottom:12px">
+        <button class="srow" data-act="setstatus" data-id="${id}" data-v="done">Erledigt</button>
+        <button class="srow" data-act="setstatus" data-id="${id}" data-v="later">Später</button>
+        <button class="srow" data-act="setstatus" data-id="${id}" data-v="skipped">Heute überspringen</button>
+        <button class="srow" data-act="setstatus" data-id="${id}" data-v="open">Zurück auf offen</button></div>
+        <button class="btn plain" data-act="edit" data-id="${id}">Bearbeiten</button>`);
       break;
     }
     case 'setstatus': closeSheet(); setStatus(id, el.dataset.v); break;
+    case 'edit': { const t = S.tasks.find(x => x.id === id); if (t) taskForm(t); break; }
+    case 'newtask': taskForm(null, el.dataset.v); break;
+    case 'taskdel': if (confirm('Diese Aufgabe löschen?')) { S.tasks = S.tasks.filter(x => x.id !== id); save(); closeSheet(); render(); } break;
+    case 'newcat':
+      openSheet(`<form data-form="cat"><h2 class="sh-title">Neue Kategorie</h2><label class="f">Name</label>
+        <input type="text" name="name" required autocomplete="off" placeholder="z. B. Lernen"><div style="height:16px"></div>
+        <button class="btn">Hinzufügen</button></form>`);
+      break;
     case 'hard':
-      openSheet(`<div style="font-size:1.3rem;font-weight:650">Du musst heute nicht alles schaffen.</div>
-        <p>Heute reicht es, wenn du etwas trinkst und etwas isst. Alles andere darf warten.</p>
-        <button class="btn" data-act="gentleon">Nur das Wichtigste anzeigen</button>
-        <p class="small muted" style="margin-top:20px">Wenn es sich zu viel anfühlt, bist du nicht allein. Du kannst jemanden anrufen:</p>
-        <p><a href="tel:142">Telefonseelsorge 142</a> (kostenlos, rund um die Uhr)<br>
-        <a href="tel:144">Notruf 144</a> bei akuter Gefahr</p>
-        <button class="btn ghost" data-act="closebtn">Schließen</button>`);
+      openSheet(`<h2 class="sh-title">Du musst heute nicht alles schaffen.</h2>
+        <p class="sh-sub">Heute reicht es, wenn du etwas trinkst und etwas isst. Alles andere darf warten.</p>
+        <button class="btn" data-act="gentleon">Nur das Wichtigste anzeigen</button><div class="gap"></div>
+        <p class="sh-sub" style="margin:20px 0 10px;font-size:.92rem">Wenn es sich zu viel anfühlt, bist du nicht allein. Du kannst jemanden anrufen:</p>
+        <div class="group" style="margin-bottom:12px">
+          <a class="srow" href="tel:142"><span class="grow">Telefonseelsorge 142<div class="s">kostenlos, rund um die Uhr</div></span></a>
+          <a class="srow" href="tel:144"><span class="grow">Notruf 144<div class="s">bei akuter Gefahr</div></span></a></div>
+        <button class="btn plain" data-act="closebtn">Schließen</button>`);
       break;
     case 'gentleon': S.gentle = true; save(); closeSheet(); render(); break;
     case 'gentleoff': S.gentle = false; save(); render(); break;
     case 'mood':
-      openSheet(`<div style="font-size:1.2rem;font-weight:650">Wie geht es dir gerade?</div>
+      openSheet(`<h2 class="sh-title">Wie geht es dir gerade?</h2>
         <div class="moods">${MOODS.map((m, i) => `<button data-act="setmood" data-v="${i + 1}">${m}</button>`).join('')}</div>
         <textarea id="moodnote" rows="2" placeholder="Kurze Notiz (optional)"></textarea>
-        <div style="height:10px"></div><button class="btn ghost" data-act="closebtn">Schließen</button>`);
+        <div style="height:12px"></div><button class="btn plain" data-act="closebtn">Schließen</button>`);
       break;
     case 'setmood': {
       const note = ($('#moodnote') || {}).value || '';
       S.moods.push({ id: uid(), date: dkey(), moment: new Date().getHours() < 15 ? 'morning' : 'evening', level: +el.dataset.v, note: note.trim() });
       save(); closeSheet(); render(); break;
     }
-    case 'taskdel': if (confirm('Diese Aufgabe löschen?')) { S.tasks = S.tasks.filter(x => x.id !== id); save(); render(); } break;
+    case 'sorttime': {
+      const ids = sorted(S.tasks.filter(t => t.rec !== 'once')).map(t => t.id);
+      applyOrder(ids); save(); render(); break;
+    }
+    case 'rv': rv = el.dataset.v; render(); break;
     case 'weekprev': weekOff--; render(); break;
     case 'weeknext': weekOff++; render(); break;
     case 'monthprev': monthOff--; render(); break;
@@ -383,29 +551,68 @@ document.addEventListener('submit', e => {
   const f = e.target.closest('[data-form]'); if (!f) return;
   e.preventDefault();
   const v = Object.fromEntries(new FormData(f));
-  if (f.dataset.form === 'addtoday') {
-    const title = (v.title || '').trim(); if (!title) return;
-    S.tasks.push({ id: uid(), title, cat: '', time: '', rec: 'once', date: dkey(), days: [], on: true, core: false });
-  }
-  if (f.dataset.form === 'addtask') {
+  if (f.dataset.form === 'task') {
     const title = (v.title || '').trim(); if (!title) return;
     const days = [0,1,2,3,4,5,6].filter(i => v['d' + i] === 'on');
     const rec = v.rec === 'custom' && !days.length ? 'daily' : v.rec;
-    S.tasks.push({ id: uid(), title, cat: v.cat || '', time: v.time || '', rec, days, on: true, core: v.core === 'on' });
+    const data = { title, cat: v.cat || '', time: v.time || '', rec, days: rec === 'custom' ? days : [], core: v.core === 'on' };
+    if (rec === 'once') data.date = v.date || dkey();
+    if (v.id) {
+      const t = S.tasks.find(x => x.id === v.id);
+      if (t) { Object.assign(t, data); if (rec !== 'once') delete t.date; }
+    } else S.tasks.push(Object.assign({ id: uid(), on: true }, data));
   }
-  if (f.dataset.form === 'addcat') {
+  if (f.dataset.form === 'cat') {
     const name = (v.name || '').trim(); if (!name) return;
     S.cats.push({ id: uid(), name });
   }
-  save(); render();
+  save(); closeSheet(); render();
 });
+
+// ---------- Aufgaben per Griff verschieben ----------
+let drag = null;
+document.addEventListener('pointerdown', e => {
+  const h = e.target.closest('.handle'); if (!h) return;
+  const item = h.closest('.item'); if (!item) return;
+  e.preventDefault();
+  drag = { item };
+  item.classList.add('dragging');
+  try { h.setPointerCapture(e.pointerId); } catch (err) {}
+});
+document.addEventListener('pointermove', e => {
+  if (!drag) return;
+  e.preventDefault();
+  const y = e.clientY, item = drag.item;
+  let prev = item.previousElementSibling;
+  while (prev && prev.classList.contains('item')) {
+    const r = prev.getBoundingClientRect();
+    if (y < r.top + r.height / 2) { item.parentNode.insertBefore(item, prev); prev = item.previousElementSibling; } else break;
+  }
+  let next = item.nextElementSibling;
+  while (next && next.classList.contains('item')) {
+    const r = next.getBoundingClientRect();
+    if (y > r.top + r.height / 2) { item.parentNode.insertBefore(next, item); next = item.nextElementSibling; } else break;
+  }
+  const sc = $('#scroll');                       // am Rand automatisch scrollen
+  if (y < 110) sc.scrollTop -= 12; else if (y > window.innerHeight - 130) sc.scrollTop += 12;
+}, { passive: false });
+function endDrag() {
+  if (!drag) return;
+  const ids = [...document.querySelectorAll('#tasklist .item')].map(x => x.dataset.id);
+  drag = null;
+  applyOrder(ids); save(); render();
+}
+document.addEventListener('pointerup', endDrag);
+document.addEventListener('pointercancel', endDrag);
 
 document.addEventListener('change', e => {
-  if (e.target.id === 'recsel') $('#daysrow').classList.toggle('hide', e.target.value !== 'custom');
+  if (e.target.name === 'rec') { const r = $('#daysrow'); if (r) r.classList.toggle('hide', e.target.value !== 'custom'); }
 });
 
-// Beim Zurückkehren in die App neu zeichnen (z. B. nach Mitternacht)
-document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('#sheetwrap').classList.contains('open')) render(); });
+// Beim Zurückkehren neu zeichnen (z. B. nach Mitternacht)
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && !$('#sheetwrap').classList.contains('open')) render();
+});
 
 render();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

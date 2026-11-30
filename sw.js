@@ -1,5 +1,5 @@
 // Einfacher Offline-Cache. Bei Änderungen an der App VERSION erhöhen.
-const VERSION = 'sanfter-tag-v1';
+const VERSION = 'sanfter-tag-v3';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
